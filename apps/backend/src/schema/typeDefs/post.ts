@@ -5,15 +5,15 @@ type Post {
     id: ID!
     content: String!
     imgUrl: String
-    author: User!
-    likes: [Like!]!
-    comments: [Comment!]!
+    author: User
+    likes: [Like!]
+    comments: [Comment!]
 }
 
 input CreatePostInput {
     content: String!
     imgUrl: String
-    authorId: ID!
+    # authorId: ID!
 }
 
 input UpdatePostInputs {

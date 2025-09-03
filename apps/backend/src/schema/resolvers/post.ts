@@ -1,13 +1,12 @@
 import { GraphQLError } from "graphql";
 import { MyContext } from "../../server.js";
 
-type createPostInput = {
+type CreatePostInput = {
     content: string;
     imgUrl?: string;
-    authorId: string;
 }
 
-type updatePostInputs = {
+type UpdatePostInputs = {
     content?: string;
     imgUrl?: string;
 }
@@ -44,19 +43,20 @@ export const postResolvers = {
     },
 
     Mutation: {
-        createPost: async (_: any, args: { input: createPostInput }, context: MyContext) => {
+        createPost: async (_: any, args: { input: CreatePostInput }, context: MyContext) => {
             if(!context.userId) {
                 throw new GraphQLError('Unauthenticated! You are not logged in');
             }
             try {
                 const newPost = await context.prisma.post.create({
                     data: {
-                        ...args.input
+                        ...args.input,
+                        authorId: context.userId
                     },
                     select: {
                         id: true,
                         content: true,
-                        imgUrl: true
+                        imgUrl: true,
                     }
                 })
                 return newPost;
@@ -65,7 +65,7 @@ export const postResolvers = {
             }  
         },
 
-        updatePost: async (_: any, args: { id: string, input: updatePostInputs }, context: MyContext) => {
+        updatePost: async (_: any, args: { id: string, input: UpdatePostInputs }, context: MyContext) => {
             if(!context.userId) {
                 throw new GraphQLError('Unauthenticated! You are not logged in');
             }

@@ -48,14 +48,14 @@ type Query {
 type Mutation {
 
     # Users
-    createUser(input: CreateUserInput): User!
-    signIn(input: SignInInput): AuthPayload
-    updateUser(id: ID!, input: UpdateUserInput): User
+    createUser(input: CreateUserInput!): User!
+    signIn(input: SignInInput!): AuthPayload
+    updateUser(id: ID!, input: UpdateUserInput!): User
     deleteUser(id: ID!): Boolean!
     
     # Posts
-    createPost(input: CreatePostInput): Post!
-    updatePost(id: ID!, input: UpdatePostInputs): Post
+    createPost(input: CreatePostInput!): Post
+    updatePost(id: ID!, input: UpdatePostInputs!): Post
 
 
     # Likes

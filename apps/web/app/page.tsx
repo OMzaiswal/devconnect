@@ -23,7 +23,7 @@ export default function Home() {
 
   return (
     <div>
-      <div className="text-red-500 text-center">Hello World</div>
+      <div className="text-red-500 text-center">Hello World ----------------</div>
 
       <Landing />
 
